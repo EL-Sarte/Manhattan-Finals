@@ -1,0 +1,47 @@
+/* ===== NEW: styles for the static pages (About, Contact, Privacy policy, Reporting guidelines) ===== */
+
+/* Two columns on wide screens: a "jump to" menu on the left, the text on the right. */
+.doc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.doc-nav { position: sticky; top: 100px; }
+.doc-nav ul { margin: 0; }
+.doc-nav a { display: block; padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.doc-nav a:hover { background: var(--sage); text-decoration: underline; }
+@media (max-width: 991.98px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); }
+  .doc-nav { position: static; }
+  .doc-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+}
+
+.doc-body > section { margin-bottom: 2.5rem; scroll-margin-top: 100px; }
+.doc-body h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.doc-body h3 { margin-top: 1.25rem; font-size: 1.2rem; }
+.doc-body p, .doc-body li { max-width: 70ch; }
+.doc-body .bullets { padding-left: 1.25rem; list-style: disc; }
+.doc-body .bullets li { margin-bottom: 0.4rem; }
+.updated { color: var(--muted); font-size: 0.9rem; }
+
+/* Numbered steps (the numbers come from CSS counters). */
+.steps { counter-reset: step; margin: 0; }
+.steps li { position: relative; padding: 1.1rem 0 1.1rem 4rem; border-top: 2px dashed var(--sage-2); counter-increment: step; }
+.steps li::before { position: absolute; top: 0.8rem; left: 0; color: var(--clay); font: 700 2.5rem/1 var(--display-font); content: counter(step); }
+.steps h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.steps p { margin: 0; color: var(--muted); }
+
+/* Cards (contact options). */
+.card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem; margin: 0; }
+.card-list article { height: 100%; padding: 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.card-list i { color: var(--forest); font-size: 1.75rem; }
+.card-list h3 { margin: 0.5rem 0; font-size: 1.2rem; }
+.card-list p { margin: 0 0 0.5rem; color: var(--muted); }
+.card-list address { margin: 0; color: var(--muted); }
+
+/* Information boxes. */
+.note-box, .emergency-box { margin: 0 0 2rem; padding: 1.1rem 1.4rem; border-radius: 18px; max-width: 70ch; }
+.note-box { border: 2px dashed var(--sage-2); background: #fff; }
+.emergency-box { border: 2px solid var(--clay-dark); background: #fff7f1; }
+
+/* Definition lists (what we collect, what each rule means). */
+.fact-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.75rem 1.5rem; margin: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.fact-list dt { font-weight: 800; }
+.fact-list dd { margin: 0; color: var(--muted); }
+@media (max-width: 575.98px) { .fact-list { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } .fact-list dd { margin-bottom: 0.75rem; } }
