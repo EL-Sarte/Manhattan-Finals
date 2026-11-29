@@ -1,3 +1,4 @@
+// Confirmation page: show the saved report's reference number and details.
 const reportsStorageKey = "homelinkReports";
 const reportNumber = (new URLSearchParams(window.location.search).get("report") || "").toUpperCase();
 const receipt = document.querySelector("#confirm-card");
@@ -11,6 +12,7 @@ try {
 }
 
 if (report) {
+  // textContent shows text safely, without treating it as HTML.
   document.querySelector("#confirm-number").textContent = report.reportNumber;
   document.querySelector("#confirm-category").textContent = report.detail ? `${report.category}: ${report.detail}` : report.category;
   document.querySelector("#confirm-location").textContent = `${report.area}, ${report.location}`;

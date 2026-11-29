@@ -31,9 +31,10 @@
             </button>
             <ul class="navbar-nav navbar-collapse collapse ms-md-auto justify-content-md-end align-items-md-center gap-md-1" id="site-navigation">
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="track.html">Track</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
                 <li class="nav-item"><a class="btn btn-clay ms-md-2" href="report.html" aria-current="page">Report an issue</a></li>
             </ul>
         </nav>
@@ -47,46 +48,25 @@
         </header>
 
         <section class="wrap report-layout" aria-labelledby="report-title">
-            <form id="report-form" aria-labelledby="report-title">
+            <form id="report-form" aria-labelledby="report-title" novalidate>
 
                 <fieldset class="form-card">
                     <legend data-step="1">About you</legend>
                     <p class="field full">
                         <label class="form-label" for="reporter-name">Full name <span aria-hidden="true">*</span></label>
-                        <input class="form-control" id="reporter-name" name="name" type="text" pattern="[A-Za-zÀ-ÿ]+(?:(?: |'|-)[A-Za-zÀ-ÿ]+)*" autocomplete="name" placeholder="Juan Dela Cruz" required>
-                        <span class="invalid-feedback">Please enter a valid name without numbers or special characters.</span>
+                        <input class="form-control" id="reporter-name" name="name" type="text" autocomplete="name" placeholder="Juan Dela Cruz" maxlength="80" required>
+                        <span class="invalid-feedback">Enter your full name (2 to 80 characters).</span>
                     </p>
                     <p class="field">
                         <label class="form-label" for="contact-number">Mobile number <span aria-hidden="true">*</span></label>
-
-                        <input
-                                class="form-control"
-                                id="contact-number"
-                                name="contact"
-                                type="tel"
-                                pattern="(09|\\+639)[0-9]{9}"
-                                inputmode="tel"
-                                autocomplete="tel"
-                                placeholder="09171234567"
-                                required
-                        >
-
+                        <input class="form-control" id="contact-number" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="09171234567" required>
                         <small class="form-text">Used for text messages only. We will not call you.</small>
-                        <span class="invalid-feedback">Please enter a valid 11-digit mobile number starting with 09.</span>
+                        <span class="invalid-feedback">Enter a Philippine mobile number, like 09171234567.</span>
                     </p>
                     <p class="field">
                         <label class="form-label" for="email-address">Email (needed if you choose email)</label>
-                        <input
-                                class="form-control"
-                                id="email-address"
-                                name="email"
-                                type="email"
-                                autocomplete="email"
-                                placeholder="example@email.com"
-                        >
-                        <span class="invalid-feedback">
-                                Please enter a valid email address.
-                        </span>
+                        <input class="form-control" id="email-address" name="email" type="email" autocomplete="email" placeholder="juan@email.com">
+                        <span class="invalid-feedback">Enter an email like name@example.com. It is required when you choose email updates.</span>
                     </p>
                     <p class="field full">
                         <label class="form-label" for="contact-method">How should we send updates? <span aria-hidden="true">*</span></label>
@@ -124,13 +104,19 @@
                     <p class="field full">
                         <label class="form-label" for="incident-description">Description <span aria-hidden="true">*</span></label>
                         <textarea class="form-control" id="incident-description" name="description" rows="4" placeholder="What happened? Include details that help the administrators understand the issue." required aria-describedby="word-count"></textarea>
-                        <small class="form-text" id="word-count">0 of 500 words. Do not include passwords or private ID numbers.</small>
-                        <span class="invalid-feedback">Describe the problem in 500 words or fewer.</span>
+                        <small class="form-text" id="word-count">0 characters (minimum 20), 0 of 500 words. Do not include passwords or private ID numbers.</small>
+                        <span class="invalid-feedback" id="description-error">Describe the problem in at least 20 characters and no more than 500 words.</span>
                     </p>
                     <p class="field full">
                         <label class="form-label" for="date-observed">Date and time observed <span aria-hidden="true">*</span></label>
                         <input class="form-control" id="date-observed" name="observed" type="datetime-local" required>
                         <span class="invalid-feedback">Choose when you noticed the problem. It cannot be in the future.</span>
+                    </p>
+                    <p class="field full">
+                        <label class="form-label" for="affected-count">Units or people affected (optional)</label>
+                        <input class="form-control" id="affected-count" name="affected" type="number" inputmode="numeric" min="1" max="50" step="1" placeholder="e.g. 3" aria-describedby="affected-hint">
+                        <small class="form-text" id="affected-hint">A whole number from 1 to 50. Leave blank if you are not sure.</small>
+                        <span class="invalid-feedback">Enter a whole number from 1 to 50, or leave this blank.</span>
                     </p>
                 </fieldset>
 
@@ -152,8 +138,8 @@
                     </p>
                     <p class="field">
                         <label class="form-label" for="location-text">Building, unit, or landmark <span aria-hidden="true">*</span></label>
-                        <input class="form-control" id="location-text" name="location" type="text" placeholder="e.g. Building B, near the elevator" required>
-                        <span class="invalid-feedback">Enter the building, unit, or landmark of the issue.</span>
+                        <input class="form-control" id="location-text" name="location" type="text" placeholder="e.g. Building B, near the elevator" maxlength="120" required>
+                        <span class="invalid-feedback">Enter the building, unit, or landmark (3 to 120 characters).</span>
                     </p>
                 </fieldset>
 
@@ -167,10 +153,15 @@
                     </p>
                     <p class="field full form-check">
                         <input class="form-check-input" id="privacy-consent" name="privacy-consent" type="checkbox" required>
-                        <label class="form-check-label" for="privacy-consent">I confirm these details are accurate and agree to share them with the administrators. This demo saves reports in this browser only. <span aria-hidden="true">*</span></label>
+                        <label class="form-check-label" for="privacy-consent">I confirm these details are accurate and agree to share them with the administrators, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a> and the <a href="terms.html" target="_blank" rel="noopener">reporting guidelines</a>. This demo saves reports in this browser only. <span aria-hidden="true">*</span></label>
                         <span class="invalid-feedback">Please tick the box to confirm your report.</span>
                     </p>
                 </fieldset>
+
+                <p class="hp-field" aria-hidden="true">
+                    <label for="website-url">Leave this field empty</label>
+                    <input id="website-url" name="website" type="text" tabindex="-1" autocomplete="off">
+                </p>
 
                 <p class="form-actions">
                     <button class="btn btn-clay btn-lg" type="submit">Submit report <span aria-hidden="true">→</span></button>
@@ -201,9 +192,19 @@
             <h2 class="footer-heading" id="footer-explore">Explore</h2>
             <ul>
                 <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
                 <li><a href="report.html">Report an issue</a></li>
                 <li><a href="track.html">Track a report</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
                 <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info">
+            <h2 class="footer-heading" id="footer-info">Information</h2>
+            <ul>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="privacy.html">Privacy policy</a></li>
+                <li><a href="terms.html">Reporting guidelines</a></li>
             </ul>
         </nav>
         <section aria-labelledby="footer-contact">
@@ -216,8 +217,7 @@
             </address>
         </section>
         <p class="footer-legal">
-            <small>&copy; 2026 HomeLink</small>
-            <small>Web Development (WEBDEVT) demo only. Sample reports are demonstration data.</small>
+            <small>&copy; 2026 HomeLink - Manhattan</small>
         </p>
     </footer>
 </body>

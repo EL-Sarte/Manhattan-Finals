@@ -1,9 +1,3 @@
-
-/*
-   ROOT VARIABLES
-   Main colors and fonts used throughout the website
-*/
-
 :root {
   --forest: #24473a;
   --sage: #e4ede4;
@@ -22,11 +16,6 @@
   --bs-body-color: var(--ink);
   --bs-body-bg: var(--cream);
 }
-
-
-/*
-   GENERAL STYLES
-*/
 
 [hidden] {
   display: none !important;
@@ -65,11 +54,6 @@ ol {
 }
 
 
-/*
-   SKIP LINK
-   Allows keyboard users to skip to main content
-*/
-
 .skip-link {
   position: absolute;
   z-index: 200;
@@ -89,21 +73,11 @@ ol {
   color: #fff;
 }
 
-
-/*
-   PAGE WRAPPER
-*/
-
 .wrap {
   width: min(1100px, calc(100% - 2rem));
   margin-inline: auto;
   padding-block: 3rem;
 }
-
-
-/*
-   NAVIGATION BAR
-*/
 
 .site-header {
   position: sticky;
@@ -130,7 +104,6 @@ ol {
   box-shadow: 0 10px 30px rgb(20 30 25 / 14%);
 }
 
-/* Brand */
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -162,7 +135,6 @@ ol {
   color: var(--clay);
 }
 
-/* Navigation links */
 .nav-link {
   border-radius: 999px;
   padding: 0.5rem 0.9rem !important;
@@ -183,7 +155,6 @@ ol {
   text-underline-offset: 6px;
 }
 
-/* Mobile navigation */
 @media (max-width: 767.98px) {
   .site-header .navbar {
     border-radius: 26px;
@@ -197,11 +168,6 @@ ol {
     margin-top: 0.5rem;
   }
 }
-
-
-/*
-   BUTTONS
-*/
 
 .btn {
   min-height: 46px;
@@ -239,11 +205,6 @@ ol {
   --bs-btn-hover-bg: #fff;
   --bs-btn-hover-border-color: #fff;
 }
-
-
-/*
-   STATUS PILLS
-*/
 
 .pill,
 .track-status {
@@ -290,11 +251,6 @@ ol {
   color: #17502b;
 }
 
-
-/*
-   PAGE HEADER
-*/
-
 .page-band {
   padding: 8.5rem max(1rem, calc((100% - 1100px) / 2)) 3rem;
 
@@ -326,11 +282,6 @@ ol {
   font-size: 1.1rem;
 }
 
-
-/*
-   FORMS
-*/
-
 .form-control,
 .form-select {
   min-height: 48px;
@@ -355,11 +306,6 @@ textarea.form-control {
 .invalid-feedback::before {
   content: "⚠ ";
 }
-
-
-/*
-   FOOTER
-*/
 
 .site-footer {
   display: grid;
@@ -413,23 +359,11 @@ textarea.form-control {
   border-top: 1px solid rgb(255 255 255 / 25%);
 }
 
-
-/*
-   RESPONSIVE DESIGN
-*/
-
-/* Mobile footer */
 @media (max-width: 767.98px) {
   .site-footer {
     grid-template-columns: 1fr;
   }
 }
-
-
-/* ========================================
-   REDUCED MOTION
-   Respects users who prefer less animation
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {

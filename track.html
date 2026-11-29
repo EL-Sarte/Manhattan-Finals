@@ -31,48 +31,29 @@
             </button>
             <ul class="navbar-nav navbar-collapse collapse ms-md-auto justify-content-md-end align-items-md-center gap-md-1" id="site-navigation">
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="track.html" aria-current="page">Track</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
                 <li class="nav-item"><a class="btn btn-clay ms-md-2" href="report.html">Report an issue</a></li>
             </ul>
         </nav>
     </header>
 
     <main id="main">
+
         <header class="search-band">
             <p class="page-kicker">Report status</p>
             <h1 class="page-title" id="track-title">Where’s my report?</h1>
             <form id="track-search-form" role="search" aria-labelledby="track-title" novalidate>
-                <label class="visually-hidden" for="track-report-number">
-                    Reference number
-                </label>
+                <label class="visually-hidden" for="track-report-number">Reference number</label>
+                <p class="input-group input-group-lg">
 
-                <div class="input-group input-group-lg">
-                    <!-- no "pattern" or "title" here: the format rule lives in track.js only, so it can never disagree with it -->
-                    <input class="form-control"
-                           id="track-report-number"
-                           name="report-number"
-                           type="text"
-                           placeholder="e.g. HL-2026-001"
-                           autocomplete="off"
-                           autocapitalize="characters"
-                           spellcheck="false"
-                           required
-                           aria-describedby="track-error track-hint">
+                    <input class="form-control" id="track-report-number" name="report-number" type="text" placeholder="e.g. HL-2026-001" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="track-error track-hint">
+                    <button class="btn btn-clay" type="submit">Find report</button>
 
-                    <button class="btn btn-clay" type="submit">
-                        Find report
-                    </button>
-                </div>
-
-                <!-- the ONE place every problem with the reference number is shown (empty, wrong format, not found) -->
                 <p class="track-error" id="track-error" role="alert" hidden></p>
-
-                <small class="track-hint" id="track-hint">
-                    Try the demonstration cases HL-2026-001 to HL-2026-007.
-                    They cover every status.
-                </small>
+                <small class="track-hint" id="track-hint">Try the demonstration cases HL-2026-001 to HL-2026-007. They cover every status.</small>
             </form>
         </header>
 
@@ -104,6 +85,8 @@
                     <dd id="track-submitted"></dd>
                     <dt>Updates by</dt>
                     <dd id="track-method"></dd>
+                    <dt id="track-affected-label" hidden>Units or people affected</dt>
+                    <dd id="track-affected" hidden></dd>
                     <dt id="track-photo-label" hidden>Photo</dt>
                     <dd id="track-photo" hidden></dd>
                 </dl>
@@ -114,6 +97,8 @@
                     <p id="track-outcome-copy"></p>
                 </section>
             </article>
+
+            <p class="track-demo-note"><strong>How will I know when my report changes?</strong> A real deployment would send a text message or email to the method you chose on the report form. This demo sends nothing, so check this page again. Sample cases load from data/reports.json and are demonstration data only. Reports you submit are stored in this browser and are not sent to a real administrator.</p>
         </section>
     </main>
 
@@ -127,9 +112,19 @@
             <h2 class="footer-heading" id="footer-explore">Explore</h2>
             <ul>
                 <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
                 <li><a href="report.html">Report an issue</a></li>
                 <li><a href="track.html">Track a report</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
                 <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info">
+            <h2 class="footer-heading" id="footer-info">Information</h2>
+            <ul>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="privacy.html">Privacy policy</a></li>
+                <li><a href="terms.html">Reporting guidelines</a></li>
             </ul>
         </nav>
         <section aria-labelledby="footer-contact">
@@ -142,8 +137,7 @@
             </address>
         </section>
         <p class="footer-legal">
-            <small>&copy; 2026 HomeLink</small>
-            <small>Web Development (WEBDEVT) demo only. Sample reports are demonstration data.</small>
+            <small>&copy; 2026 HomeLink - Manhattan</small>
         </p>
     </footer>
 </body>

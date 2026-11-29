@@ -1,5 +1,3 @@
-
-/* Main report layout */
 .report-layout {
     display: grid;
     grid-template-columns: 1fr 340px;
@@ -7,8 +5,6 @@
     align-items: start;
 }
 
-
-/* Form section cards */
 .form-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -23,8 +19,6 @@
     background: #fff;
 }
 
-
-/* Section titles */
 .form-card legend {
     display: flex;
     align-items: center;
@@ -38,7 +32,6 @@
     font: 700 1.35rem var(--display-font);
 }
 
-/* Number beside each section title */
 .form-card legend::before {
     display: grid;
     width: 34px;
@@ -53,8 +46,6 @@
     content: attr(data-step);
 }
 
-
-/* Form fields */
 .field {
     margin: 0;
 }
@@ -67,8 +58,6 @@
     display: block;
 }
 
-
-/* Checkboxes */
 .form-check.field {
     padding-left: 2rem;
 }
@@ -79,8 +68,6 @@
     margin-left: -2rem;
 }
 
-
-/* Form buttons and status */
 .form-actions {
     display: flex;
     flex-wrap: wrap;
@@ -100,8 +87,6 @@
     content: "⚠ ";
 }
 
-
-/* Tips sidebar */
 .tips {
     position: sticky;
     top: 100px;
@@ -128,7 +113,6 @@
     margin-bottom: 0.5rem;
 }
 
-/* Emergency information */
 .tips .side-note {
     margin: 0;
     padding: 1rem;
@@ -137,8 +121,6 @@
     border-radius: 16px;
 }
 
-
-/* Tablet and smaller screens */
 @media (max-width: 991.98px) {
     .report-layout {
         grid-template-columns: 1fr;
@@ -149,8 +131,6 @@
     }
 }
 
-
-/* Mobile screens */
 @media (max-width: 575.98px) {
     .form-card {
         grid-template-columns: 1fr;

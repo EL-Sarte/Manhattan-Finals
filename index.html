@@ -31,9 +31,10 @@
             </button>
             <ul class="navbar-nav navbar-collapse collapse ms-md-auto justify-content-md-end align-items-md-center gap-md-1" id="site-navigation">
                 <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#how-it-works">How it works</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="track.html">Track</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
                 <li class="nav-item"><a class="btn btn-clay ms-md-2" href="report.html">Report an issue</a></li>
             </ul>
         </nav>
@@ -61,24 +62,11 @@
                 <li><a href="report.html?category=Documentation"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Documentation</a></li>
                 <li><a href="report.html?category=Community%20members"><i class="bi bi-people" aria-hidden="true"></i>Community members</a></li>
             </ul>
-            <form class="lookup" id="report-lookup-form" role="search" aria-labelledby="lookup-title">
+            <form class="lookup" id="report-lookup-form" role="search" aria-labelledby="lookup-title" novalidate>
                 <h3 id="lookup-title">Already reported?</h3>
                 <label class="form-label" for="report-number">Reference number</label>
                 <p class="input-group mb-0">
-
-                    <input
-                            class="form-control"
-                            id="report-number"
-                            name="report-number"
-                            type="text"
-                            placeholder="e.g. HL-2026-001"
-                            pattern="HL-[0-9]{4}-[0-9]{3}"
-                            title="Please enter a reference number in the format HL-2026-001."
-                            autocomplete="off"
-                            required
-                            aria-describedby="report-lookup-feedback"
-                    >
-
+                    <input class="form-control" id="report-number" name="report-number" type="text" placeholder="e.g. HL-2026-001" autocomplete="off" required aria-describedby="report-lookup-feedback">
                     <button class="btn btn-forest" type="submit">Check</button>
                 </p>
                 <p class="lookup-feedback" id="report-lookup-feedback" role="status" hidden></p>
@@ -166,7 +154,7 @@
             <header>
                 <p class="page-kicker">From report to resolution</p>
                 <h2 class="section-title" id="how-title">How it works</h2>
-                <p>Three steps, and you always know where your report stands.</p>
+                <p>Three steps, and you always know where your report stands. <a href="about.html">Read more about HomeLink.</a></p>
             </header>
             <ol class="steps">
                 <li><h3>Submit</h3><p>Choose a category, describe the problem in writing, say where it is, and add a photo if you have one.</p></li>
@@ -221,9 +209,19 @@
             <h2 class="footer-heading" id="footer-explore">Explore</h2>
             <ul>
                 <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
                 <li><a href="report.html">Report an issue</a></li>
                 <li><a href="track.html">Track a report</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
                 <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info">
+            <h2 class="footer-heading" id="footer-info">Information</h2>
+            <ul>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="privacy.html">Privacy policy</a></li>
+                <li><a href="terms.html">Reporting guidelines</a></li>
             </ul>
         </nav>
         <section aria-labelledby="footer-contact">
@@ -236,8 +234,7 @@
             </address>
         </section>
         <p class="footer-legal">
-            <small>&copy; 2026 HomeLink</small>
-            <small>Web Development (WEBDEVT). Made by Group Manhattan.</small>
+            <small>&copy; 2026 HomeLink - Manhattan</small>
         </p>
     </footer>
 </body>
